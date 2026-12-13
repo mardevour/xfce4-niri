@@ -28,7 +28,7 @@ swaylock/config          styled lock screen, palette matched to the GTK theme
 Installed packages checked with `pacman -Q`; versions as of this system's
 current state.
 
-| Role | Package(s) (xbps) | Notes |
+| Role | Package(s) (pacman) | Notes |
 |---|---|---|
 | Compositor |  `niri`  |  |
 | Terminal |  `xfce4-terminal`  |  `Mod+T`  |
@@ -170,21 +170,9 @@ org.freedesktop.impl.portal.Secret=gnome-keyring;
   the GNOME ones.
 - **Secret** is pinned to `gnome-keyring`, matching the `gnome-keyring` daemon
   actually used to store credentials on this system.
-- `xdg-desktop-portal` itself is spawned explicitly at startup
-  (`niri.d/50-startup.kdl`), since runit won't launch it via autostart the
-  way a systemd user session would.
-
-## Backlight permissions (udev)
-
-Whenever a backlight device is added, this rule hands group **video** write
-access to its `brightness` and `bl_power` sysfs files. Without it, both the
-brightness keys (`XF86MonBrightnessUp`/`Down` → `brightnessctl` in
-`60-keys.kdl`) and `bin/brightness-daemon` would need root just to change or
-persist the screen brightness. `bin/brightness-daemon` exists because of the
-same systemd/runit gap: the kernel resets brightness to max on every boot and
-there is no `systemd-backlight@.service` to restore/save it, so this daemon
-does that job itself, polling the sysfs file and storing the last value under
-`~/.local/state/niri-brightness`.
+- `xdg-desktop-portal` is not spawned explicitly: it is activated on demand
+  via D-Bus. `dbus-update-activation-environment` in `niri.d/50-startup.kdl`
+  makes sure it sees `WAYLAND_DISPLAY`.
 
 ## Hide unused xfce4-settings icons
 

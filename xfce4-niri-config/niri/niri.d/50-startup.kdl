@@ -1,10 +1,6 @@
 // niri.d/50-startup.kdl
 // Programs started when niri starts.
 //
-// The system uses runit (not systemd): niri does not process
-// /etc/xdg/autostart/*.desktop automatically, so desktop components
-// must be started explicitly here.
-//
 // Wayland status checked at:
 // https://wiki.xfce.org/releng/wayland_roadmap#component_specific_status
 
