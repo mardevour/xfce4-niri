@@ -76,6 +76,8 @@ fi
 
 CONFIG_DIR="$HOME/.config/niri"
 APPS_DIR="$HOME/.local/share/applications"
+ENV_DIR="$HOME/.config/environment.d"
+ENV_FILE="$ENV_DIR/10-xfce4-niri-path.conf"
 BINARIES=(xfce4-niri xfce4-niri-service xfce4-niri-autostart)
 
 backup_if_exists() {
@@ -135,7 +137,7 @@ if [ "$UNINSTALL" -eq 1 ]; then
 fi
 
 command -v cargo >/dev/null 2>&1 || {
-    echo "error: cargo not found. Install Rust (>= 1.85) via https://rustup.rs" >&2
+    echo "error: cargo not found. Install it with: sudo pacman -S rust" >&2
     exit 1
 }
 command -v pkg-config >/dev/null 2>&1 || {
@@ -172,9 +174,14 @@ for script in scripts/*; do
 done
 
 if ! path_has "$BIN_DIR"; then
-    echo "warning: $BIN_DIR is not in your PATH." >&2
-    echo "         add e.g. 'export PATH=\"$BIN_DIR:\$PATH\"' to your shell profile," >&2
-    echo "         otherwise niri won't find xfce4-niri-service at startup." >&2
+    echo "==> $BIN_DIR is not in PATH; adding it for the systemd user session"
+    mkdir -p "$ENV_DIR"
+    if [ -e "$ENV_FILE" ]; then
+        echo "    $ENV_FILE already exists, leaving it untouched"
+    else
+        printf 'PATH=%s:${PATH}\n' "$BIN_DIR" > "$ENV_FILE"
+    fi
+    echo "    log out and back in for it to take effect" >&2
 fi
 
 install_niri_config=1
