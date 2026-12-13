@@ -11,7 +11,7 @@
 include "niri.d/_index.kdl"
 
 // wallpaper config
-include "./extra/bg.kdl"
+include "extra/bg.kdl"
 
 // XDG_CURRENT_DESKTOP="niri" makes xdg-desktop-portal pick
 // ~/.config/xdg-desktop-portal/niri-portals.conf (see niri.d/50-startup.kdl

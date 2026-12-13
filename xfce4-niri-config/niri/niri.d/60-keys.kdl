@@ -19,7 +19,7 @@ binds {
 
     Mod+T hotkey-overlay-title="Open a Terminal: xfce4-terminal" { spawn "xfce4-terminal"; }
 
-    Mod+E repeat=false hotkey-overlay-title="Thunar" { spawn-sh "thunar"; }
+    // Mod+E repeat=false hotkey-overlay-title="Thunar" { spawn-sh "thunar"; }
 
     // -TODO: ARREGLAR ESTA MIERDA
     // The system uses PulseAudio (wpctl/WirePlumber not installed): using pactl.
@@ -188,7 +188,7 @@ binds {
 
     // CUSTOM
 
-    <Mod+Tab repeat=false { toggle-overview; }
+    Mod+Tab repeat=false { toggle-overview; }
 
     Mod+Q { close-window; }
 
@@ -208,7 +208,7 @@ binds {
     // auto-lock in ./bin/lockscreen, spawned in niri.d/50-startup.kdl.
     // Skipped while presentation mode is on, same as the idle auto-lock.
     // The user's swaylock config wins, the packaged one in /etc/niri is the fallback.
-    Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "[ \"$(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode)\" != true ] || exit 0; c=\"${XDG_CONFIG_HOME:-$HOME/.config}/niri/swaylock/config\"; [ -f \"$c\" ] || c=/etc/niri/swaylock/config; swaylock -C \"$c\""; }
+    // Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "[ \"$(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode)\" != true ] || exit 0; c=\"${XDG_CONFIG_HOME:-$HOME/.config}/niri/swaylock/config\"; [ -f \"$c\" ] || c=/etc/niri/swaylock/config; swaylock -C \"$c\""; }
 
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
