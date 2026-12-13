@@ -2,12 +2,6 @@
 // Rules for specific windows.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Window-Rules
 
-// Open LibreWolf's Picture-in-Picture player as a floating window.
-window-rule {
-    match app-id=r#"librewolf$"# title="^Picture-in-Picture$"
-    open-floating true
-}
-
 // Open XFCE4 App Finder as a floating window.
 window-rule {
     match app-id=r#"^xfce4-appfinder$"#
@@ -37,18 +31,11 @@ window-rule {
     open-floating true
 }
 
-// Vorta (Borg backup client) as a floating window.
-window-rule {
-    match app-id=r#"^com\.borgbase\.Vorta$"#
-    open-floating true
-}
-
 // NetworkManager connection editor as a floating window.
 window-rule {
     match app-id=r#"^nm-connection-editor$"#
     open-floating true
 }
-
 
 // Example: exclude password managers from screen sharing.
 /-window-rule {
@@ -61,4 +48,112 @@ window-rule {
 /-window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
+}
+
+// MINE
+// CUSTOM WINDOW RULES
+// spotify
+window-rule {
+    match app-id="Spotify"
+    opacity 0.85
+    background-effect {
+        blur true
+    }
+}
+// mpv
+window-rule {
+    match app-id="mpv"
+    open-floating true
+}
+// imagenes
+window-rule {
+    match app-id="org.gnome.Loupe"
+    open-floating true
+}
+// kitty
+window-rule {
+    match app-id="kitty"
+    default-column-width { proportion 0.5; }
+}
+// ATLauncher
+window-rule {
+    match app-id="com-atlauncher-App"
+    open-floating true
+}
+// Lemon Studio splash
+window-rule {
+    match app-id="LemonStudio"
+    open-floating true
+    border {
+        off
+    }
+    shadow {
+        off
+    }
+}
+window-rule {
+    match app-id="lemonstudio"
+    open-maximized true    
+}
+// helium
+window-rule {
+    match app-id="helium"
+    open-maximized true
+    // open-on-output "Ancor Communications Inc ASUS VS197 D9LMTF096511"
+    open-on-workspace "1"
+}
+window-rule {
+    //match app-id="helium"
+    match title="DevTools.*"
+    open-floating true
+    default-column-width { fixed 980; }
+    default-window-height { fixed 580; }
+    default-floating-position x=30 y=30 relative-to="bottom-right"
+}
+// zed
+window-rule {
+    match app-id="dev.zed.Zed"
+    open-maximized true
+    draw-border-with-background false
+    opacity 0.9
+    background-effect {
+        blur true
+    }
+}
+// vesktop
+window-rule {
+    match app-id="vesktop"
+    open-maximized true
+    //open-on-output "Rogen Tech Distribution Inc Belinea101536 034401739"
+    //open-on-workspace "3"
+}
+// juegos
+window-rule {
+    match title="World of Warcraft"
+    open-maximized true
+    open-fullscreen true
+    //open-on-output "Ancor Communications Inc ASUS VS197 D9LMTF096511"
+}
+// progreso de operación
+window-rule {
+    match title="Progreso de las operaciones de archivo"
+    open-floating true
+}
+// file pickers
+window-rule {
+    match app-id="xdg-desktop-portal-gtk"
+    open-floating true
+    default-column-width { fixed 830; }
+    default-window-height { fixed 540; }
+}
+window-rule {
+    match app-id="org.gnome.Nautilus"
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 525; }
+}
+window-rule {
+    match title="^Renombrar\\s.+$"
+    // match app-id="thunar"
+    open-floating true
 }

@@ -5,21 +5,23 @@
 // Binds pointing to programs NOT installed on the system are commented
 // out (prefixed with "//"), with a note on the available alternative when there is one.
 
+
+
+// -TODO:
+// toggle dms bar visibility / alternar visibilidad barra dms
+//  Mod+B hotkey-overlay-title="Alternar visibilidad barra dms" { spawn "/home/mar/.config/scripts/toggle-bar-visibility"; }
+
+
+
 binds {
-    Mod+Shift+O { show-hotkey-overlay; }
+    // shows a list of important hotkeys.
+    Mod+F12 { show-hotkey-overlay; }
 
     Mod+T hotkey-overlay-title="Open a Terminal: xfce4-terminal" { spawn "xfce4-terminal"; }
-    Mod+Return hotkey-overlay-title="Open a Terminal: xfce4-terminal" { spawn "xfce4-terminal"; }
-    Mod+BackSpace hotkey-overlay-title="Run an Application: xfce4-appfinder" { spawn "xfce4-appfinder"; }
-
-    // Lock the screen (styled config in ../swaylock/config, which sets `daemonize`). The same config is also used by the swayidle
-    // auto-lock in ./bin/lockscreen, spawned in niri.d/50-startup.kdl.
-    // Skipped while presentation mode is on, same as the idle auto-lock.
-    // The user's swaylock config wins, the packaged one in /etc/niri is the fallback.
-    Mod+Shift+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "[ \"$(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode)\" != true ] || exit 0; c=\"${XDG_CONFIG_HOME:-$HOME/.config}/niri/swaylock/config\"; [ -f \"$c\" ] || c=/etc/niri/swaylock/config; swaylock -C \"$c\""; }
 
     Mod+E repeat=false hotkey-overlay-title="Thunar" { spawn-sh "thunar"; }
 
+    // -TODO: ARREGLAR ESTA MIERDA
     // The system uses PulseAudio (wpctl/WirePlumber not installed): using pactl.
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +10%"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ -10%"; }
@@ -53,9 +55,6 @@ binds {
     // `handle-power-key` inhibitor, so logind's own HandlePowerKey=poweroff
     // never fires: without a bind here the button does nothing.
     XF86PowerOff repeat=false allow-when-locked=true hotkey-overlay-title="Power Off" { spawn "loginctl" "poweroff"; }
-
-    Mod+O repeat=false { toggle-overview; }
-    Mod+Q repeat=false { close-window; }
 
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-down; }
@@ -145,8 +144,8 @@ binds {
     Mod+Ctrl+8 { move-column-to-workspace 8; }
     Mod+Ctrl+9 { move-column-to-workspace 9; }
 
-    Mod+egrave { consume-or-expel-window-left; }
-    Mod+plus   { consume-or-expel-window-right; }
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
 
     Mod+Comma  { consume-window-into-column; }
     Mod+Period { expel-window-from-column; }
@@ -171,8 +170,8 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+Space       { toggle-window-floating; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
     Mod+W { toggle-column-tabbed-display; }
 
     Print { screenshot; }
@@ -185,4 +184,34 @@ binds {
     Ctrl+Alt+Delete { quit; }
 
     // Mod+Shift+P { power-off-monitors; }
+
+
+    // CUSTOM
+
+    <Mod+Tab repeat=false { toggle-overview; }
+
+    Mod+Q { close-window; }
+
+    // kitty
+    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+
+    // helium
+    Mod+Z hotkey-overlay-title="Abrir Navegador: Helium" { spawn "helium-browser"; }
+
+    // nautilus
+    Mod+E hotkey-overlay-title="Explorador de archivos" { spawn "nautilus"; }
+
+    // launcher
+    Mod+BackSpace hotkey-overlay-title="Run an Application: xfce4-appfinder" { spawn "xfce4-appfinder"; }
+
+    // Lock the screen (styled config in ../swaylock/config, which sets `daemonize`). The same config is also used by the swayidle
+    // auto-lock in ./bin/lockscreen, spawned in niri.d/50-startup.kdl.
+    // Skipped while presentation mode is on, same as the idle auto-lock.
+    // The user's swaylock config wins, the packaged one in /etc/niri is the fallback.
+    Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "[ \"$(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode)\" != true ] || exit 0; c=\"${XDG_CONFIG_HOME:-$HOME/.config}/niri/swaylock/config\"; [ -f \"$c\" ] || c=/etc/niri/swaylock/config; swaylock -C \"$c\""; }
+
+    Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // screenshot flameshot
+    Mod+Shift+S { spawn "flameshot" "gui"; }
 }

@@ -10,6 +10,9 @@
 
 include "niri.d/_index.kdl"
 
+// wallpaper config
+include "./extra/bg.kdl"
+
 // XDG_CURRENT_DESKTOP="niri" makes xdg-desktop-portal pick
 // ~/.config/xdg-desktop-portal/niri-portals.conf (see niri.d/50-startup.kdl
 // for starting the portal and the XFCE components).
@@ -21,6 +24,9 @@ hotkey-overlay {
     skip-at-startup
 }
 
-// prefer-no-csd
+// xwayland satellite
+spawn-at-startup "xwayland-satellite"
 
-screenshot-path "~/Desktop/Screenshot from %Y-%m-%d %H-%M-%S.png"
+prefer-no-csd
+
+screenshot-path "/home/mar/Imágenes/capturas from %Y-%m-%d %H-%M-%S.png"

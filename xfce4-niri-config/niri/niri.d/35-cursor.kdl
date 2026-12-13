@@ -3,6 +3,6 @@
 // Reference: https://niri-wm.github.io/niri/Configuration:-Miscellaneous#cursor
 
 cursor {
-    xcursor-theme "Adwaita"
-    xcursor-size 24
+    xcursor-theme "Dracula-cursors"
+    xcursor-size 30
 }
