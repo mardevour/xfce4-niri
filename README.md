@@ -36,9 +36,9 @@ sudo pacman -S --needed \
     xfce4-pulseaudio-plugin \
     xfce4-settings \
     xfce4-whiskermenu-plugin \
-    nautilus \
-    polkit-gnome \
-    kitty \
+    thunar \
+    xfce4-terminal \
+    mate-polkit
     niri
 ```
 
