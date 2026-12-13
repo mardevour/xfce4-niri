@@ -12,6 +12,7 @@ A utility to better integrate Xfce4 applications with the niri window manager, c
 
 ## Install
 
+```
 sudo pacman -S --needed \
     base-devel \
     rust \
@@ -39,6 +40,7 @@ sudo pacman -S --needed \
     polkit-gnome \
     kitty \
     niri
+```
 
 ## Build & install
 
