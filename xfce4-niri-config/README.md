@@ -1,9 +1,6 @@
 # niri configuration
 
-Personal [niri](https://niri-wm.github.io/niri/) (scrollable-tiling Wayland
-compositor) setup, running on **Void Linux** (`xbps` package manager, `runit`
-init — not systemd). That last detail matters throughout this config: niri
-does not process `/etc/xdg/autostart/*.desktop` files, and there is no
+niri does not process `/etc/xdg/autostart/*.desktop` files, and there is no
 `systemd-backlight@.service`, so a few things that "just work" on a systemd
 desktop are handled explicitly here instead.
 
@@ -21,36 +18,35 @@ niri.d/
   60-keys.kdl            all keybindings
   animations/            swappable animation presets (stock is active)
 bin/
-  lockscreen             swayidle wrapper, toggles on xfce4-power-manager's presentation-mode
+  lock_screen             swayidle wrapper, toggles on xfce4-power-manager's presentation-mode
   brightness-daemon      persists backlight level across reboots (see udev rule below)
 swaylock/config          styled lock screen, palette matched to the GTK theme
 ```
 
 ## Applications in use
 
-Installed packages checked with `xbps-query`; versions as of this system's
+Installed packages checked with `pacman -Q`; versions as of this system's
 current state.
 
 | Role | Package(s) (xbps) | Notes |
 |---|---|---|
-| Compositor | `niri` | |
-| Terminal | `xfce4-terminal` | `Mod+T` |
-| App launcher | `xfce4-appfinder` | `Mod+Space`, opened floating (`40-rules.kdl`) |
-| File manager | `Thunar`, `thunar-archive-plugin`, `thunar-volman` | started as `--daemon` at startup |
-| Panel / tray | `xfce4-panel` | layer-shell aware, hosts nm-applet/blueman-applet |
-| Settings daemon | `xfce4-settings` (`xfsettingsd`) | applies GTK theme, cursor, fonts |
-| Power management | `xfce4-power-manager` | battery, backlight, presentation-mode flag read by `bin/lockscreen` and `bin/brightness-daemon` |
-| Networking | `network-manager-applet` (`nm-applet`) | |
-| Bluetooth | `blueman` (`blueman-applet`) | tray icon in xfce4-panel |
-| Session/seat management | `elogind`, `seatd` | provides the logind-compatible API niri/polkit/xfce4-power-manager expect under runit |
-| PolicyKit agent | `polkit-gnome` or `mate-polkit`, `polkit` | started with a retry loop — races elogind/polkitd at boot |
-| Audio | `pulseaudio`, `pulseaudio-utils`, `pavucontrol`, `xfce4-pulseaudio-plugin` | volume keys use `pactl` (no WirePlumber/`wpctl` here) |
-| Media keys | `playerctl` | MPRIS play/stop/prev/next |
-| Backlight | `brightnessctl` | brightness keys; see [udev rule](#backlight-permissions-udev) |
-| Wallpaper | `swaybg` | |
-| Idle / lock | `swayidle`, `swaylock` | `Mod+Shift+Escape`, auto-lock in `bin/lockscreen` |
-| Secrets | `gnome-keyring` | backend for the portal's `Secret` interface |
-| Desktop portals | `xdg-desktop-portal`, `xdg-desktop-portal-gtk`, `xdg-desktop-portal-gnome` | see [below](#xdg-desktop-portal) |
+| Compositor |  `niri`  |  |
+| Terminal |  `xfce4-terminal`  |  `Mod+T`  |
+| App launcher |  `xfce4-appfinder`  |  `Mod+BackSpace`, opened floating (`40-rules.kdl`) |
+| File manager |  `Thunar`, `thunar-archive-plugin`, `thunar-volman`  | started as `--daemon` at startup |
+| Panel / tray |  `xfce4-panel`  | layer-shell aware, hosts nm-applet/blueman-applet |
+| Settings daemon |  `xfce4-settings` (`xfsettingsd`) | applies GTK theme, cursor, fonts |
+| Power management |  `xfce4-power-manager`  | battery, backlight, presentation-mode flag read by `bin/lockscreen` and `bin/brightness-daemon`  |
+| Networking |  `network-manager-applet` (`nm-applet`) |  |
+| Bluetooth |  `blueman` (`blueman-applet`) | tray icon in xfce4-panel |
+| PolicyKit agent |  `polkit-gnome` or `mate-polkit`, `polkit`  | started with systemd |
+| Audio |  `pipewire`, `pipewire-pulse`, `wireplumber`, `pipewire-alsa`, `pipewire-jack`, `pavucontrol`, `xfce4-pulseaudio-plugin`  | volume keys use `pactl` |
+| Media keys |  `playerctl`  | MPRIS play/stop/prev/next |
+| Backlight |  `brightnessctl`  | brightness keys; see [udev rule](#backlight-permissions-udev)  |
+| Wallpaper |  `swaybg`  |  |
+| Idle / lock |  `swayidle`, `swaylock`  |  `Mod+Shift+Escape`, auto-lock in `bin/lockscreen`  |
+| Secrets |  `gnome-keyring`  | backend for the portal's `Secret` interface |
+| Desktop portals |  `xdg-desktop-portal`, `xdg-desktop-portal-gtk`, `xdg-desktop-portal-gnome`  | see [below](#xdg-desktop-portal)  |
 
 ## Keybindings
 

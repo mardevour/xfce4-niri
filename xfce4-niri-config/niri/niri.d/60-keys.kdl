@@ -10,7 +10,7 @@ binds {
 
     Mod+T hotkey-overlay-title="Open a Terminal: xfce4-terminal" { spawn "xfce4-terminal"; }
     Mod+Return hotkey-overlay-title="Open a Terminal: xfce4-terminal" { spawn "xfce4-terminal"; }
-    Mod+Space hotkey-overlay-title="Run an Application: xfce4-appfinder" { spawn "xfce4-appfinder"; }
+    Mod+BackSpace hotkey-overlay-title="Run an Application: xfce4-appfinder" { spawn "xfce4-appfinder"; }
 
     // Lock the screen (styled config in ../swaylock/config, which sets `daemonize`). The same config is also used by the swayidle
     // auto-lock in ./bin/lockscreen, spawned in niri.d/50-startup.kdl.
