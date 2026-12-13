@@ -8,6 +8,7 @@
 [![Xfce4](https://img.shields.io/badge/DE-Xfce4-2284F2.svg?logo=xfce)](https://xfce.org)
 [![GitHub release](https://img.shields.io/github/v/release/passy1977/xfce4-niri?include_prereleases)](https://github.com/passy1977/xfce4-niri/releases)
 
+Fork of [passy1977/xfce4-niri](https://github.com/passy1977/xfce4-niri) adapted to Arch Linux.
 A utility to better integrate Xfce4 applications with the niri window manager, creating a minimal, lightweight, and stable desktop environment.
 
 ## Install
