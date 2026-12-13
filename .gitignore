@@ -25,3 +25,6 @@ target
 /target
 *.txt
 xfce4-niri-autostart/APPLICATION_AUTOSTART_CODE.md
+
+# manual tests
+last-maunal-tests
