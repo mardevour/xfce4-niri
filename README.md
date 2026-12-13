@@ -1,6 +1,6 @@
 # xfce4-niri
 
-[![CI](https://github.com/passy1977/xfce4-niri/actions/workflows/ci.yml/badge.svg)](https://github.com/passy1977/xfce4-niri/actions/workflows/ci.yml)
+[![CI](https://github.com/mardevour/xfce4-niri/actions/workflows/ci.yml/badge.svg)](https://github.com/passy1977/xfce4-niri/actions/workflows/ci.yml)
 [![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue.svg)](LICENSE)
 [![MSRV 1.85](https://img.shields.io/badge/rustc-1.85%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Rust 2024 edition](https://img.shields.io/badge/edition-2024-orange.svg?logo=rust)](https://doc.rust-lang.org/edition-guide/rust-2024/)
