@@ -12,76 +12,33 @@ A utility to better integrate Xfce4 applications with the niri window manager, c
 
 ## Install
 
-Debian packages
-```sh
-sudo apt install \
-    pkg-config \
-    libgtk-3-dev \
-    libglib2.0-dev \
-    libdbus-1-dev \
-    libxfce4ui-2-dev \
-    libxfce4util-dev \
-    xdg-user-dirs \
-    xdg-desktop-portal \
-    dbus \
-    xfce4-power-manager \
-    upower \
-    swayidle \
-    swaylock \
-    xfce4-session \
-    xfce4-panel \
-    xfce4-appfinder \
-    xfce4-notifyd \
-    xfce4-pulseaudio-plugin \
-    xfce4-settings \
-    xfce4-whiskermenu-plugin \
-    thunar \
-    xfce4-terminal \
-    mate-polkit
-```
-
-`niri` is not packaged in Debian/Ubuntu's default repositories yet; install it from your distro's community repo or build it from [source](https://github.com/YaLTeR/niri). Rust (`rustc`/`cargo` >= 1.85) should be installed via [rustup](https://rustup.rs) rather than `apt`, since distro packages usually lag behind the required version.
-
-Void Linux packages
-```sh
-sudo xbps-install -S \
-    pkg-config \
+sudo pacman -S --needed \
+    base-devel \
     rust \
-    gtk+3-devel \
-    glib-devel \
-    dbus-devel \
-    libxfce4ui-devel \
-    libxfce4util-devel \
-    xdg-user-dirs \
-    xdg-desktop-portal \
+    pkgconf \
+    gtk3 \
+    glib2 \
     dbus \
-    xfce4-power-manager \
-    upower \
-    swayidle \
-    swaylock \
-    elogind \
-    xfce4-session \
-    xfce4-panel \
     libxfce4ui \
     libxfce4util \
-    libxfce4windowing \
+    xdg-user-dirs \
+    xdg-desktop-portal \
+    xdg-desktop-portal-gnome \
+    xfce4-power-manager \
+    upower \
+    swayidle \
+    swaylock \
+    xfce4-session \
+    xfce4-panel \
     xfce4-appfinder \
     xfce4-notifyd \
     xfce4-pulseaudio-plugin \
     xfce4-settings \
     xfce4-whiskermenu-plugin \
-    thunar \
-    xfce4-terminal \
+    nautilus \
     polkit-gnome \
+    kitty \
     niri
-```
-
-## Void Linux package
-
-An xbps-src template that installs everything system-wide (binaries in
-`/usr/bin`, default niri config in `/etc/niri`, a "Niri (Xfce)" display manager
-session) lives in [packaging/void/xfce4-niri](packaging/void/xfce4-niri); see its
-README for how to build it.
 
 ## Build & install
 
