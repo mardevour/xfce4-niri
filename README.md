@@ -39,7 +39,7 @@ sudo pacman -S --needed \
     xfce4-whiskermenu-plugin \
     thunar \
     xfce4-terminal \
-    mate-polkit
+    polkit-gnome
     niri
 ```
 
