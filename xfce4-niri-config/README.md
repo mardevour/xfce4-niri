@@ -38,7 +38,7 @@ current state.
 | Settings daemon |  `xfce4-settings` (`xfsettingsd`) | applies GTK theme, cursor, fonts |
 | Power management |  `xfce4-power-manager`  | battery, backlight, presentation-mode flag read by `bin/lockscreen` and `bin/brightness-daemon`  |
 | Networking |  `network-manager-applet` (`nm-applet`) |  |
-| Bluetooth |  `blueman` (`blueman-applet`) | tray icon in xfce4-panel |
+| Bluetooth |  `blueman` | tray icon in xfce4-panel |
 | PolicyKit agent |  `polkit-gnome` or `mate-polkit`, `polkit`  | started with systemd |
 | Audio |  `pipewire`, `pipewire-pulse`, `wireplumber`, `pipewire-alsa`, `pipewire-jack`, `pavucontrol`, `xfce4-pulseaudio-plugin`  | volume keys use `pactl` |
 | Media keys |  `playerctl`  | MPRIS play/stop/prev/next |
