@@ -12,6 +12,12 @@ window-rule {
     }
 }
 
+// Open xfce4-panel config windows as floating
+window-rule {
+    match app-id="xfce4-panel"
+    open-floating true
+}
+
 window-rule {
     match app-id=r#"^Calculator$"#
     open-floating true
