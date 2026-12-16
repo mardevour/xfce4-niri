@@ -44,7 +44,7 @@ current state.
 | Media keys |  `playerctl`  | MPRIS play/stop/prev/next |
 | Backlight |  `brightnessctl`  | brightness keys; see [udev rule](#backlight-permissions-udev)  |
 | Wallpaper |  `swaybg`  |  |
-| Idle / lock |  `swayidle`, `swaylock`  |  `Mod+Shift+Escape`, auto-lock in `bin/lockscreen`  |
+| Idle / lock |  `swayidle`, `gtklock`  |  `Mod+Escape` to lock  |
 | Secrets |  `gnome-keyring`  | backend for the portal's `Secret` interface |
 | Desktop portals |  `xdg-desktop-portal`, `xdg-desktop-portal-gtk`, `xdg-desktop-portal-gnome`  | see [below](#xdg-desktop-portal)  |
 

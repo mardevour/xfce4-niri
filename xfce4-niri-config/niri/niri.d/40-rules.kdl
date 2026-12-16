@@ -19,8 +19,10 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^Calculator$"#
+    match app-id="galculator"
     open-floating true
+    default-column-width { fixed 430; }
+    default-window-height { fixed 600; }
 }
 
 // Thunar's file transfer/progress popup as a floating window

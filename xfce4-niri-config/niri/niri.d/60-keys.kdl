@@ -43,7 +43,7 @@ binds {
     XF86Calculator repeat=false hotkey-overlay-title="To do" { spawn "notify-send" "XF86Calculator to do"; }
     XF86HomePage repeat=false hotkey-overlay-title="To do" { spawn "notify-send" "XF86HomePage to do"; }
     XF86Tools repeat=false hotkey-overlay-title="To do" { spawn "notify-send" "XF86Tools to do"; }
-    Mod+L repeat=false hotkey-overlay-title="Lock screen"   { spawn "xfce4-niri" "lock_screen"; }
+    Mod+Escape repeat=false hotkey-overlay-title="Lock screen"   { spawn "gtklock"; }
 
     // The physical power button on some laptops arrives as XF86Sleep
     // (KEY_SLEEP) rather than XF86PowerOff. Bound to poweroff here to
@@ -178,7 +178,7 @@ binds {
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
@@ -203,14 +203,6 @@ binds {
 
     // launcher
     Mod+BackSpace hotkey-overlay-title="Run an Application: xfce4-appfinder" { spawn "xfce4-appfinder"; }
-
-    // Lock the screen (styled config in ../swaylock/config, which sets `daemonize`). The same config is also used by the swayidle
-    // auto-lock in ./bin/lockscreen, spawned in niri.d/50-startup.kdl.
-    // Skipped while presentation mode is on, same as the idle auto-lock.
-    // The user's swaylock config wins, the packaged one in /etc/niri is the fallback.
-    // Mod+Escape hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "[ \"$(xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode)\" != true ] || exit 0; c=\"${XDG_CONFIG_HOME:-$HOME/.config}/niri/swaylock/config\"; [ -f \"$c\" ] || c=/etc/niri/swaylock/config; swaylock -C \"$c\""; }
-
-    Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // screenshot flameshot
     Mod+Shift+S { spawn "flameshot" "gui"; }
