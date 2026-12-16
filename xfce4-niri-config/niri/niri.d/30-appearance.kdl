@@ -1,4 +1,4 @@
-// niri.d/30-appearance.kdl
+/ niri.d/30-appearance.kdl
 // Gaps, focus ring, borders, shadows.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Layout
 // Animations are in niri.d/animations/ (included from _index.kdl).
@@ -63,6 +63,7 @@ layer-rule {
     match namespace="^xfce4-panel$"
 
     background-effect {
+    	xray false
         blur true
     }
 }
